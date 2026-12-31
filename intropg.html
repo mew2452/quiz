@@ -1,26 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>MEWWWW - Quiz Game</title>
-
+    <title>MEWWWW- Quiz Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>MEWWWW</h1>
+    <div class="container">
 
-    <p>Your ultimate quiz challenge.</p>
+        <h1>MEWWWW</h1>
+        <p>Your ultimate quiz challenge.</p>
 
-    <button>Start Quiz</button>
+        <div id="quiz-box">
+            <p id="question-counter">Question 0 of 3</p>
+
+<div class="progress-container">
+    <div id="progress-bar"></div>
+</div>
+
+<h2 id="question">Ready to test your knowledge?</h2>
+
+            <div id="options"></div>
+
+            <button id="start-btn">Start Quiz</button>
+        </div>
+
+    </div>
 
     <script src="script.js"></script>
 
 </body>
-
 </html>

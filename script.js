@@ -30,25 +30,45 @@ const optionsElement = document.querySelector("#options");
 const counterElement = document.querySelector("#question-counter");
 const progressBar = document.querySelector("#progress-bar");
 
+const memeFeedback = document.querySelector("#meme-feedback");
+const memeText = document.querySelector("#meme-text");
+const memeImage = document.querySelector("#meme-image");
+
 // 3. GAME VARIABLES
 let currentQuestion = 0;
 let score = 0;
 
-// 4. START BUTTON
+// 4. MEME REACTIONS
+const correctReactions = [
+    "BIG BRAIN ENERGY 🧠",
+    "ABSOLUTE GENIUS 🔥",
+    "YOU COOKED! 🍳"
+];
+
+const wrongReactions = [
+    "BRO WHAT WAS THAT 💀",
+    "THE ANSWER WAS RIGHT THERE 😭",
+    "NOT YOUR DAY, HUH?"
+];
+
+// 5. START BUTTON
 startButton.addEventListener("click", startQuiz);
 
 function startQuiz() {
     currentQuestion = 0;
     score = 0;
 
+    memeFeedback.style.display = "none";
     startButton.style.display = "none";
 
     showQuestion();
 }
 
-// 5. DISPLAY QUESTIONS
+// 6. DISPLAY QUESTIONS
 function showQuestion() {
     const question = questions[currentQuestion];
+
+    memeFeedback.style.display = "none";
 
     questionElement.textContent = question.question;
 
@@ -73,18 +93,48 @@ function showQuestion() {
     });
 }
 
-// 6. CHECK ANSWERS
+// 7. CHECK ANSWERS + MEMES
 function checkAnswer(selectedAnswer, button) {
     const correctAnswer = questions[currentQuestion].answer;
 
     if (selectedAnswer === correctAnswer) {
         score++;
+
         button.style.backgroundColor = "#16a34a";
         button.textContent += " ✓";
+
+        memeText.textContent =
+            correctReactions[
+                Math.floor(Math.random() * correctReactions.length)
+            ];
+
+        memeImage.src = "./memes/correct.jpg";
+
     } else {
         button.style.backgroundColor = "#dc2626";
         button.textContent += " ✗";
+
+        memeText.textContent =
+            wrongReactions[
+                Math.floor(Math.random() * wrongReactions.length)
+            ];
+
+        memeImage.src = "./memes/wrong.jpg";
     }
+
+    // DEBUGGING
+    console.log("Meme image path:", memeImage.src);
+
+    memeImage.onload = function() {
+        console.log("Meme loaded successfully!");
+        console.log("Image width:", memeImage.naturalWidth);
+    };
+
+    memeImage.onerror = function() {
+        console.log("Meme failed to load!");
+    };
+
+    memeFeedback.style.display = "block";
 
     const allButtons = optionsElement.querySelectorAll("button");
 
@@ -100,11 +150,13 @@ function checkAnswer(selectedAnswer, button) {
         } else {
             showResult();
         }
-    }, 1000);
+    }, 2000);
 }
 
-// 7. SHOW RESULTS
+// 8. SHOW RESULTS
 function showResult() {
+    memeFeedback.style.display = "none";
+
     const percentage = Math.round(
         (score / questions.length) * 100
     );
@@ -120,9 +172,7 @@ function showResult() {
     }
 
     questionElement.textContent = "Quiz Completed!";
-
     counterElement.textContent = "YOUR RESULTS";
-
     progressBar.style.width = "100%";
 
     optionsElement.innerHTML = `

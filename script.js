@@ -22,8 +22,21 @@ const questions = [
         answer: "C"
     }
 ];
+// LOAD EXTRA QUESTIONS FROM PYTHON
+
+fetch("questions.json")
+    .then(response => response.json())
+    .then(extraQuestions => {
+        questions.push(...extraQuestions);
+        console.log("Extra Python questions loaded!");
+    })
+    .catch(error => {
+        console.error("Could not load Python questions:", error);
+    });
+
 
 // 2. CONNECT HTML ELEMENTS
+
 const startButton = document.querySelector("#start-btn");
 const questionElement = document.querySelector("#question");
 const optionsElement = document.querySelector("#options");
@@ -34,11 +47,56 @@ const memeFeedback = document.querySelector("#meme-feedback");
 const memeText = document.querySelector("#meme-text");
 const memeImage = document.querySelector("#meme-image");
 
-// 3. GAME VARIABLES
+
+// 3. AUDIO ELEMENTS
+
+const menuMusic = document.querySelector("#menu-music");
+const gameMusic = document.querySelector("#game-music");
+
+const clickSound = document.querySelector("#click-sound");
+const correctSound = document.querySelector("#correct-sound");
+const wrongSound = document.querySelector("#wrong-sound");
+const victorySound = document.querySelector("#victory-sound");
+const enableSoundButton = document.querySelector("#enable-sound-btn");
+// MUTE BUTTON
+
+const muteButton = document.querySelector("#mute-btn");
+
+let audioMuted = false;
+
+const allAudio = [
+    menuMusic,
+    gameMusic,
+    clickSound,
+    correctSound,
+    wrongSound,
+    victorySound
+];
+
+muteButton.addEventListener("click", function() {
+
+    audioMuted = !audioMuted;
+
+    allAudio.forEach(function(audio) {
+        audio.muted = audioMuted;
+    });
+
+    muteButton.textContent = audioMuted ? "🔇" : "🔊";
+
+    muteButton.setAttribute(
+        "aria-label",
+        audioMuted ? "Unmute audio" : "Mute audio"
+    );
+
+});
+// 4. GAME VARIABLES
+
 let currentQuestion = 0;
 let score = 0;
 
-// 4. MEME REACTIONS
+
+// 5. MEME REACTIONS
+
 const correctReactions = [
     "BIG BRAIN ENERGY 🧠",
     "ABSOLUTE GENIUS 🔥",
@@ -51,12 +109,63 @@ const wrongReactions = [
     "NOT YOUR DAY, HUH?"
 ];
 
-// 5. START BUTTON
+
+// 6. AUDIO CONTROL FUNCTIONS
+
+function playSound(sound) {
+    sound.currentTime = 0;
+    sound.play().catch(error => {
+        console.log("Sound playback blocked:", error);
+    });
+}
+
+function playMusic(music) {
+    menuMusic.pause();
+    gameMusic.pause();
+    victorySound.pause();
+
+    menuMusic.currentTime = 0;
+    gameMusic.currentTime = 0;
+    victorySound.currentTime = 0;
+
+    music.currentTime = 0;
+
+    music.play().catch(error => {
+        console.log("Music playback blocked:", error);
+});}
+   
+
+// 7. MENU MUSIC
+
+// MENU MUSIC
+
+enableSoundButton.style.display = "none";
+
+menuMusic.play().then(() => {
+    enableSoundButton.style.display = "none";
+}).catch(() => {
+    enableSoundButton.style.display = "block";
+});
+
+// ENABLE SOUND BUTTON
+
+enableSoundButton.addEventListener("click", function() {
+    playMusic(menuMusic);
+    enableSoundButton.style.display = "none";
+});
+
+
+
+// 8. START BUTTON
+
 startButton.addEventListener("click", startQuiz);
 
 function startQuiz() {
     currentQuestion = 0;
     score = 0;
+
+    playSound(clickSound);
+    playMusic(gameMusic);
 
     memeFeedback.style.display = "none";
     startButton.style.display = "none";
@@ -64,7 +173,9 @@ function startQuiz() {
     showQuestion();
 }
 
-// 6. DISPLAY QUESTIONS
+
+// 9. DISPLAY QUESTIONS
+
 function showQuestion() {
     const question = questions[currentQuestion];
 
@@ -93,12 +204,17 @@ function showQuestion() {
     });
 }
 
-// 7. CHECK ANSWERS + MEMES
+
+// 10. CHECK ANSWERS + MEMES + SOUNDS
+
 function checkAnswer(selectedAnswer, button) {
     const correctAnswer = questions[currentQuestion].answer;
 
     if (selectedAnswer === correctAnswer) {
-        score++;
+
+        score += 10;
+
+        playSound(correctSound);
 
         button.style.backgroundColor = "#16a34a";
         button.textContent += " ✓";
@@ -111,6 +227,9 @@ function checkAnswer(selectedAnswer, button) {
         memeImage.src = "./memes/correct.jpg";
 
     } else {
+
+        playSound(wrongSound);
+
         button.style.backgroundColor = "#dc2626";
         button.textContent += " ✗";
 
@@ -121,18 +240,6 @@ function checkAnswer(selectedAnswer, button) {
 
         memeImage.src = "./memes/wrong.jpg";
     }
-
-    // DEBUGGING
-    console.log("Meme image path:", memeImage.src);
-
-    memeImage.onload = function() {
-        console.log("Meme loaded successfully!");
-        console.log("Image width:", memeImage.naturalWidth);
-    };
-
-    memeImage.onerror = function() {
-        console.log("Meme failed to load!");
-    };
 
     memeFeedback.style.display = "block";
 
@@ -150,15 +257,22 @@ function checkAnswer(selectedAnswer, button) {
         } else {
             showResult();
         }
+
     }, 2000);
 }
 
-// 8. SHOW RESULTS
+
+// 11. SHOW RESULTS
+
 function showResult() {
+
     memeFeedback.style.display = "none";
 
+    // Stop gameplay music and play victory sound
+    playMusic(victorySound);
+
     const percentage = Math.round(
-        (score / questions.length) * 100
+        (score / (questions.length * 10)) * 100
     );
 
     let message;
@@ -173,10 +287,11 @@ function showResult() {
 
     questionElement.textContent = "Quiz Completed!";
     counterElement.textContent = "YOUR RESULTS";
+
     progressBar.style.width = "100%";
 
     optionsElement.innerHTML = `
-        <h2>${score} / ${questions.length}</h2>
+        <h2>${score} / ${questions.length * 10}</h2>
         <h3>${percentage}%</h3>
         <p>${message}</p>
     `;

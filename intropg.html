@@ -1,42 +1,84 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MEWWWW- Quiz Game</title>
+
+    <title>Quizzy - Quiz Game</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <div class="container">
+        <button id="mute-btn" aria-label="Mute audio">
+    🔊
+</button>
 
-        <h1>MEWWWW</h1>
+        <h1>QUIZZY</h1>
+
         <p>Your ultimate quiz challenge.</p>
 
         <div id="quiz-box">
+
             <p id="question-counter">Question 0 of 3</p>
 
-<div class="progress-container">
-    <div id="progress-bar"></div>
-</div>
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
 
-<h2 id="question">Ready to test your knowledge?</h2>
+            <h2 id="question">
+                Ready to test your knowledge?
+            </h2>
 
             <div id="options"></div>
-            <div id="meme-feedback">
-    <p id="meme-text"></p>
-    <img id="meme-image" src="" alt="Meme reaction">
-    
-</div>
 
-            <button id="start-btn">Start Quiz</button>
+            <div id="meme-feedback">
+
+                <p id="meme-text"></p>
+
+                <img
+                    id="meme-image"
+                    src=""
+                    alt="Meme reaction"
+                >
+
+            </div>
+            <button id="enable-sound-btn">
+    🔊 Enable Sound
+</button>
+
+            <button id="start-btn">
+                Start Quiz
+            </button>
+
         </div>
 
     </div>
 
+
+    <!-- AUDIO ELEMENTS -->
+
+    <audio id="menu-music" src="sounds/start.mp3.mp3" loop></audio>
+
+    <audio id="game-music" src="sounds/bg.mp3.mp3" loop></audio>
+
+    <audio id="click-sound" src="sounds/click.mp3.mp3"></audio>
+
+    <audio id="correct-sound" src="sounds/correct.mp3.mp3"></audio>
+
+    <audio id="wrong-sound" src="sounds/wrong.mp3.mp3"></audio>
+
+    <audio id="victory-sound" src="sounds/result.mp3.mp3"></audio>
+
+
+    <!-- JAVASCRIPT -->
+
     <script src="script.js"></script>
 
 </body>
+
 </html>

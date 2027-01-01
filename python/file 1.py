@@ -1,4 +1,4 @@
-
+from pathlib import Path
 import json
 
 questions = [
@@ -29,7 +29,9 @@ questions = [
     }
 ]
 
-with open("../questions.json", "w") as file:
+output_path = Path(__file__).resolve().parent.parent / "questions.json"
+
+with open(output_path, "w") as file:
     json.dump(questions, file, indent=4)
 
 print("Questions successfully exported!")

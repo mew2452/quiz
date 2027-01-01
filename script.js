@@ -27,9 +27,13 @@ const questions = [
 fetch("questions.json")
     .then(response => response.json())
     .then(extraQuestions => {
-        questions.push(...extraQuestions);
-        console.log("Extra Python questions loaded!");
-    })
+    questions.push(...extraQuestions);
+
+    counterElement.textContent =
+        `Question 0 of ${questions.length}`;
+
+    console.log("Extra Python questions loaded!");
+})
     .catch(error => {
         console.error("Could not load Python questions:", error);
     });
@@ -163,6 +167,7 @@ startButton.addEventListener("click", startQuiz);
 function startQuiz() {
     currentQuestion = 0;
     score = 0;
+    console.log("Total questions:", questions.length);
 
     playSound(clickSound);
     playMusic(gameMusic);

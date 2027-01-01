@@ -196,3 +196,103 @@ body > p {
     object-fit: contain;
     border-radius: 12px;
 }
+/* QUIZ ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#quiz-box {
+    animation: fadeIn 0.6s ease;
+}
+
+#question {
+    animation: fadeIn 0.4s ease;
+}
+
+#options button {
+    animation: fadeIn 0.4s ease;
+}
+/* GLOW EFFECT */
+
+#options button:hover:not(:disabled) {
+    background: #4c1d95;
+    border-color: #c084fc;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+    transform: translateY(-3px) scale(1.02);
+}
+
+#options button {
+    transition: all 0.25s ease;
+}
+/* PROGRESS BAR GLOW */
+
+#progress-bar {
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+    transition: width 0.6s ease-in-out;
+}
+/* MEME POP ANIMATION */
+
+@keyframes memePop {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#meme-feedback {
+    animation: memePop 0.4s ease;
+}
+
+#meme-image {
+    transition: transform 0.3s ease;
+}
+
+#meme-image:hover {
+    transform: scale(1.08);
+}
+/* RESULT SCREEN ANIMATION */
+
+@keyframes resultReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+#options h2,
+#options h3,
+#options p {
+    animation: resultReveal 0.6s ease both;
+}
+
+#options h3 {
+    animation-delay: 0.15s;
+}
+
+#options p {
+    animation-delay: 0.3s;
+}
